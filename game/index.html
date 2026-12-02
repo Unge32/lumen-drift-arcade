@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN DRIFT — Penjaga Cahaya Terakhir</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #02080d; height: 100%; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow: hidden;
+  }
+  #stage { position: relative; width: 1280px; height: 720px; }
+  #game-canvas { display: block; width: 1280px; height: 720px; background: #04141c; }
+  /* Slim HUD bar: 52px of 720 = 7.2% of the frame. */
+  #hud {
+    position: absolute; top: 0; left: 0; right: 0; height: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px;
+    background: rgba(0, 0, 0, 0.45);
+    border-bottom: 2px solid rgba(255, 209, 102, 0.85);
+    color: #eaf6f6; pointer-events: none; z-index: 2;
+  }
+  #hud-lives { display: flex; gap: 8px; align-items: center; }
+  #hud-lives .lantern {
+    display: inline-block; width: 15px; height: 22px; border-radius: 5px 5px 7px 7px;
+    background: linear-gradient(180deg, #ffe9a8 0%, #ffd166 55%, #f0a832 100%);
+    box-shadow: 0 0 12px rgba(255, 209, 102, 0.9), inset 0 0 4px rgba(255, 255, 255, 0.7);
+    border-top: 2px solid #b97e1e; border-bottom: 2px solid #b97e1e;
+  }
+  #hud-score-wrap { text-align: center; line-height: 1; }
+  #hud-score { font-size: 30px; font-weight: 800; color: #ffffff; text-shadow: 0 0 12px rgba(255, 209, 102, 0.65); }
+  #hud-combo { font-size: 17px; font-weight: 700; color: #37f2e2; min-height: 20px; }
+  #hud-combo-track { width: 120px; height: 4px; margin: 2px auto 0; background: rgba(255, 255, 255, 0.18); border-radius: 2px; overflow: hidden; }
+  #hud-combo-bar { height: 100%; width: 0; background: #37f2e2; }
+  #hud-wave-wrap { text-align: right; line-height: 1.15; }
+  #hud-wave { font-size: 21px; font-weight: 800; color: #ffffff; }
+  #hud-shards { font-size: 15px; color: #ffd166; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div id="hud-lives" aria-label="lives"></div>
+    <div id="hud-score-wrap">
+      <div id="hud-score">0</div>
+      <div id="hud-combo"></div>
+      <div id="hud-combo-track"><div id="hud-combo-bar"></div></div>
+    </div>
+    <div id="hud-wave-wrap">
+      <div id="hud-wave">WAVE 1</div>
+      <div id="hud-shards">◆ 0/12</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/arcade-director.js"></script>
+</body>
+</html>
